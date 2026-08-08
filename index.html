@@ -21,6 +21,7 @@
             --border: #16302f;
             --border-strong: #1f4540;
             --glow: rgba(16, 227, 164, 0.25);
+            --gutter: clamp(1.25rem, 4vw, 2rem);
         }
 
         * {
@@ -112,11 +113,11 @@
         main {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 var(--gutter);
         }
 
         section {
-            padding: 7rem 0 4rem 0;
+            padding: clamp(4.5rem, 4vw + 3rem, 7rem) 0 clamp(2.5rem, 2vw + 2rem, 4rem) 0;
             border-bottom: 1px solid var(--border);
             animation: fadeInUp 0.8s ease-out;
         }
@@ -136,8 +137,8 @@
             border-radius: 0 0 20px 20px;
             width: 100vw;
             margin-left: calc(50% - 50vw);
-            padding-left: max(2rem, calc(50vw - 600px + 2rem));
-            padding-right: max(2rem, calc(50vw - 600px + 2rem));
+            padding-left: max(var(--gutter), calc(50vw - 600px + var(--gutter)));
+            padding-right: max(var(--gutter), calc(50vw - 600px + var(--gutter)));
         }
 
         .hero-video-bg {
@@ -190,30 +191,33 @@
         }
 
         .hero h1 {
-            font-size: 3.8rem;
+            font-size: clamp(2rem, 5.5vw + 1rem, 3.8rem);
             font-weight: 800;
             margin-bottom: 1rem;
             letter-spacing: -1.5px;
-            line-height: 1.1;
+            line-height: 1.15;
             background: linear-gradient(100deg, #f5fffb 20%, var(--emerald) 45%, var(--iridescent-blue) 65%, #f5fffb 85%);
             background-size: 250% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             animation: iridescentShift 8s ease infinite;
+            max-width: 100%;
+            overflow-wrap: break-word;
         }
 
         .hero h2 {
-            font-size: 1.4rem;
+            font-size: clamp(1rem, 1.2vw + 0.7rem, 1.4rem);
             color: var(--iridescent-blue);
             font-weight: 500;
             margin-bottom: 1.5rem;
         }
 
         .hero p {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 0.6vw + 0.8rem, 1.1rem);
             color: var(--text-secondary);
             max-width: 650px;
+            width: 100%;
             margin-bottom: 2.5rem;
         }
 
@@ -236,7 +240,7 @@
         }
 
         .section-title {
-            font-size: 2.2rem;
+            font-size: clamp(1.6rem, 1.4vw + 1.3rem, 2.2rem);
             font-weight: 700;
             margin-bottom: 2.5rem;
             letter-spacing: -0.5px;
@@ -245,7 +249,7 @@
 
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
             gap: 2rem;
         }
 
@@ -253,9 +257,10 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 2.5rem;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
             box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
             transition: all 0.3s ease;
+            min-width: 0;
         }
 
         .card:hover {
@@ -280,7 +285,7 @@
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
             gap: 1.5rem;
         }
 
@@ -335,9 +340,10 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 2.5rem;
+            padding: clamp(1.25rem, 3.5vw, 2.5rem);
             box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
             transition: all 0.3s ease;
+            min-width: 0;
         }
 
         .project-card:hover {
@@ -355,7 +361,7 @@
         }
 
         .project-title {
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 1.6vw + 0.9rem, 1.6rem);
             font-weight: 700;
             color: var(--text-primary);
         }
@@ -377,7 +383,7 @@
 
         .project-details {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
             gap: 2rem;
             margin-bottom: 2rem;
         }
@@ -436,17 +442,22 @@
             margin: 0 auto;
             background-color: rgba(16, 227, 164, 0.06);
             border: 1px solid #123330;
-            padding: 0.25rem 2rem;
+            padding: 0.25rem 1rem;
             border-radius: 6px;
             font-size: 0.8rem;
             color: var(--iridescent-blue);
             font-family: monospace;
+            min-width: 0;
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .carousel-container-wrapper {
             position: relative;
             width: 100%;
-            height: 380px;
+            height: clamp(240px, 45vw, 380px);
             overflow: hidden;
         }
 
@@ -465,7 +476,8 @@
             position: relative;
             display: flex;
             align-items: center;
-            padding: 3rem;
+            padding: clamp(1.25rem, 4vw, 3rem);
+            padding-bottom: clamp(3.25rem, 4vw + 2rem, 4.5rem);
         }
 
         .carousel-slide::before {
@@ -480,11 +492,12 @@
             position: relative;
             z-index: 2;
             max-width: 450px;
+            width: 100%;
             animation: fadeInUp 0.5s ease-out;
         }
 
         .carousel-content h3 {
-            font-size: 2.2rem;
+            font-size: clamp(1.3rem, 2.8vw + 0.8rem, 2.2rem);
             font-weight: 800;
             color: #ffffff;
             margin-bottom: 0.75rem;
@@ -494,7 +507,7 @@
 
         .carousel-content p {
             color: #a9c7c2;
-            font-size: 0.95rem;
+            font-size: clamp(0.85rem, 0.5vw + 0.75rem, 0.95rem);
             margin-bottom: 1.5rem;
         }
 
@@ -517,8 +530,8 @@
 
         .carousel-control {
             position: absolute;
-            bottom: 20px;
-            left: 3rem;
+            bottom: clamp(0.75rem, 2vw, 1.25rem);
+            left: clamp(1.25rem, 4vw, 3rem);
             display: flex;
             gap: 10px;
             z-index: 10;
@@ -528,15 +541,16 @@
             background-color: rgba(7, 20, 20, 0.85);
             color: #fff;
             border: 1px solid #123330;
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: all 0.2s;
+            flex-shrink: 0;
         }
 
         .carousel-control button:hover {
@@ -550,8 +564,9 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 3rem;
+            padding: clamp(1.5rem, 5vw, 3rem);
             max-width: 800px;
+            width: 100%;
             margin: 0 auto;
             box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
             text-align: center;
@@ -565,15 +580,15 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+            gap: 1.5rem;
         }
 
         .contact-card-item {
             background-color: var(--bg-color-alt);
             border: 1px solid var(--border-strong);
             border-radius: 12px;
-            padding: 2rem;
+            padding: clamp(1.25rem, 3vw, 2rem);
             text-decoration: none;
             color: var(--text-primary);
             display: flex;
@@ -581,6 +596,8 @@
             align-items: center;
             gap: 0.75rem;
             transition: all 0.3s ease;
+            min-width: 0;
+            word-break: break-word;
         }
 
         .contact-card-item:hover {
@@ -600,9 +617,10 @@
         }
 
         .contact-card-item span.value {
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 0.4vw + 0.8rem, 1rem);
             color: var(--text-secondary);
             font-weight: 500;
+            overflow-wrap: anywhere;
         }
 
         footer {
@@ -614,17 +632,15 @@
             margin-top: 4rem;
         }
 
+        /* Font sizes, grid columns, and card/carousel padding are now fluid
+           via clamp() and auto-fit/minmax above, so they no longer need fixed
+           breakpoint overrides. Only real layout/behavior changes stay here. */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-            .about-grid, .project-details, .contact-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
-            .carousel-slide { padding: 2rem; }
         }
 
-        @media (max-width: 480px) {
-            .hero h1 { font-size: 2.1rem; }
-            .hero h2 { font-size: 1.1rem; }
-            .hero p { font-size: 1rem; }
+        @media (max-width: 400px) {
+            .carousel-content { max-width: 100%; }
         }
     </style>
 </head>
